@@ -1,0 +1,9 @@
+# Command line options, any number per line. Install as /etc/udplanrelay/wg0.conf
+
+# Borderlands 2 discovery between WireGuard peers
+-p 14001 -f wg0 -t wg0
+
+# Additional rules
+# -r '-p 27015 -f eth0 -t wg0 -b'
+
+--stats 3600

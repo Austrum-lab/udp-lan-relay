@@ -1,0 +1,19 @@
+[Unit]
+Description=UDP broadcast relay (%i)
+Wants=network-online.target
+After=network-online.target
+# Keep retrying until the tunnel interface appears.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/udplanrelay.py @/etc/udplanrelay/%i.conf
+Restart=always
+RestartSec=5
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
